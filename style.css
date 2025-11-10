@@ -10,13 +10,13 @@ nav{
     box-shadow: 0 0 15px lightgray;
 }
 
-nav ul{
+nav > ul{
     display: flex;
     justify-content:flex-end;
     gap: 40px;
 }
 
-nav ul li{
+nav > ul> li{
     list-style: none;
     font-size: 17px;
     text-transform: uppercase;
@@ -24,9 +24,37 @@ nav ul li{
     padding: 10px;
 }
 
-nav ul li:first-child{
+nav > ul > li:first-child{
     
     padding: 10px;
     border-radius: 10px;
     color: #d41818d2;
+}
+
+nav > ul > li:nth-child(2){
+    position: relative;
+}
+
+nav > ul > li:nth-child(2) > ul{
+    position: absolute;
+    left: 0;
+    box-shadow: 2px 5px 10px lightgray;
+    width: 200px;
+    background-color: #fff;
+    top: -100px;
+    list-style: none;
+    opacity: 0;
+    transition: 0.5s all ease;
+}
+
+nav > ul > li:nth-child(2) > ul li{
+    font-size: 17px;
+    padding: 10px 20px;
+    text-transform: uppercase;
+}
+
+
+nav > ul > li:nth-child(2):hover > ul{
+    top: 51px;
+    opacity: 1;
 }
